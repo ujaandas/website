@@ -35,7 +35,9 @@ const isCurrent = endDate === "Present";
     )
   }
 
-  <div class="flex flex-col gap-2 pb-8 flex-1 min-w-0">
+  <div
+    class=`flex flex-col gap-2 ${showTimeline ? "pb-8" : "pb-0"} flex-1 min-w-0`
+  >
     <div
       class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
     >
