@@ -29,17 +29,28 @@ const { title, linkText, linkHref, external = false } = Astro.props;
   <slot />
 </section>
 
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        entry.target.classList.toggle("in-view", entry.isIntersecting);
-      }
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
-  );
+<script is:inline data-astro-rerun>
+  function initSectionReveal() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("in-view", entry.isIntersecting);
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+    );
 
-  document.querySelectorAll("[data-reveal-scroll]").forEach((el) => {
-    observer.observe(el);
-  });
+    document.querySelectorAll("[data-reveal-scroll]").forEach((el) => {
+      observer.observe(el);
+    });
+  }
+
+  // The script can run mid-parse (before later sections exist yet) on a
+  // real page load, or immediately on a client-side navigation swap (when
+  // the document is already fully parsed) - handle both.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSectionReveal);
+  } else {
+    initSectionReveal();
+  }
 </script>

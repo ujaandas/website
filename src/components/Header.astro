@@ -3,7 +3,7 @@ import { ModeToggle } from "./ModeToggle";
 import Link from "./Link.astro";
 ---
 
-<header class="sticky top-0 z-50 bg-background/75">
+<header class="sticky top-0 z-50 bg-background/75 transition-colors duration-300">
   <div
     class="max-w-3xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between"
   >
@@ -30,7 +30,7 @@ import Link from "./Link.astro";
   </div>
 
   <div
-    class="pointer-events-none absolute inset-x-0 top-full h-8 bg-gradient-to-b from-background/75 to-transparent"
+    class="pointer-events-none absolute inset-x-0 top-full h-8 bg-background/75 transition-colors duration-300 [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
     aria-hidden="true"
   >
   </div>
