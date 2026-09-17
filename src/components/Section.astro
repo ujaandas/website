@@ -11,7 +11,7 @@ interface Props {
 const { title, linkText, linkHref, external = false } = Astro.props;
 ---
 
-<section class="mt-8 flex flex-col gap-6">
+<section data-reveal-scroll class="mt-8 flex flex-col gap-6">
   <div class="flex items-center justify-between">
     <h2
       class="text-2xl font-bold tracking-tight text-zinc-700 dark:text-zinc-300"
@@ -28,3 +28,18 @@ const { title, linkText, linkHref, external = false } = Astro.props;
   </div>
   <slot />
 </section>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("in-view", entry.isIntersecting);
+      }
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+  );
+
+  document.querySelectorAll("[data-reveal-scroll]").forEach((el) => {
+    observer.observe(el);
+  });
+</script>

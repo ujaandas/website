@@ -54,7 +54,46 @@ const { title } = Astro.props;
     <ClientRouter />
   </head>
 
-  <body class="min-h-screen antialiased transition-colors duration-300">
+  <body
+    class="min-h-screen antialiased transition-colors duration-300 overflow-x-hidden"
+  >
+    <div
+      transition:persist
+      class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-30"
+      aria-hidden="true"
+    >
+      <div
+        class="bg-blob blob-drift-a absolute top-[8%] left-[8%] w-[36vw] h-[36vw]"
+        style="--blob-color: 96, 165, 250; animation-duration: 22s;"
+      >
+      </div>
+      <div
+        class="bg-blob blob-drift-b absolute bottom-[10%] right-[10%] w-[32vw] h-[32vw]"
+        style="--blob-color: 161, 161, 170; animation-duration: 27s; animation-delay: -6s;"
+      >
+      </div>
+      <div
+        class="bg-blob blob-drift-c absolute top-[38%] right-[22%] w-[20vw] h-[20vw]"
+        style="--blob-color: 96, 165, 250; animation-duration: 17s; animation-delay: -9s;"
+      >
+      </div>
+      <div
+        class="bg-blob blob-drift-a absolute bottom-[6%] left-[20%] w-[22vw] h-[22vw]"
+        style="--blob-color: 161, 161, 170; animation-duration: 25s; animation-delay: -12s;"
+      >
+      </div>
+      <div
+        class="bg-blob blob-drift-b absolute top-[4%] right-[6%] w-[16vw] h-[16vw]"
+        style="--blob-color: 147, 197, 253; animation-duration: 19s; animation-delay: -3s;"
+      >
+      </div>
+      <div
+        class="bg-blob blob-drift-c absolute top-[62%] left-[42%] w-[26vw] h-[26vw]"
+        style="--blob-color: 212, 212, 216; animation-duration: 30s; animation-delay: -17s;"
+      >
+      </div>
+    </div>
+
     <Header transition:persist />
     <div class="max-w-3xl mx-auto px-6 lg:px-8 flex flex-col min-h-screen">
       <main class="grow py-6" transition:animate={fade({ duration: "0.1s" })}>

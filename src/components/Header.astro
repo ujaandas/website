@@ -3,7 +3,7 @@ import { ModeToggle } from "./ModeToggle";
 import Link from "./Link.astro";
 ---
 
-<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
+<header class="sticky top-0 z-50 bg-background/75">
   <div
     class="max-w-3xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between"
   >
@@ -27,5 +27,11 @@ import Link from "./Link.astro";
 
       <ModeToggle client:load />
     </div>
+  </div>
+
+  <div
+    class="pointer-events-none absolute inset-x-0 top-full h-8 bg-gradient-to-b from-background/75 to-transparent"
+    aria-hidden="true"
+  >
   </div>
 </header>
