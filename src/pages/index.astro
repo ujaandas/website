@@ -13,7 +13,7 @@ import ProjectItem from "@/components/ProjectItem.astro";
 import Quote from "@/components/Quote.astro";
 
 const MAX_WORK = 3;
-const MAX_POSTS = 3;
+const MAX_POSTS = 6;
 const MAX_PROJECTS = 4;
 
 const allWork = await getCollection("work");
@@ -70,23 +70,6 @@ const randomQuote =
       </div>
     </section>
 
-    <Section title="Experience" linkText="See all →" linkHref="/work">
-      <div class="flex flex-col gap-8">
-        {
-          sortedWork.map((item) => (
-            <WorkItem
-              company={item.data.company}
-              role={item.data.role}
-              startDate={item.data.startDate}
-              endDate={item.data.endDate}
-            >
-              {item.data.description}
-            </WorkItem>
-          ))
-        }
-      </div>
-    </Section>
-
     <Section title="Recent Writing" linkText="See all →" linkHref="/writing">
       <div class="flex flex-col gap-4">
         {
@@ -95,6 +78,7 @@ const randomQuote =
               title={item.data.title}
               date={item.data.date}
               href={`/writing/${item.id}`}
+              body={item.body}
             />
           ))
         }
@@ -113,6 +97,23 @@ const randomQuote =
               href={`/projects/${item.id}`}
               image={item.data.image}
             />
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section title="Experience" linkText="See all →" linkHref="/work">
+      <div class="flex flex-col gap-8">
+        {
+          sortedWork.map((item) => (
+            <WorkItem
+              company={item.data.company}
+              role={item.data.role}
+              startDate={item.data.startDate}
+              endDate={item.data.endDate}
+            >
+              {item.data.description}
+            </WorkItem>
           ))
         }
       </div>
