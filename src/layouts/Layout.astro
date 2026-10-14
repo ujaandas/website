@@ -19,6 +19,7 @@ const { title } = Astro.props;
     <title>{title}</title>
 
     <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
+    <link rel="preload" as="image" href="/me.webp" />
 
     <script is:inline>
       const setThemeColor = (isDark) => {
@@ -51,7 +52,7 @@ const { title } = Astro.props;
         setThemeColor(document.documentElement.classList.contains("dark"));
       });
     </script>
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
   </head>
 
   <body
@@ -94,7 +95,7 @@ const { title } = Astro.props;
       </div>
     </div>
 
-    <Header transition:persist />
+    <Header />
     <div class="max-w-3xl mx-auto px-6 lg:px-8 flex flex-col min-h-screen">
       <main class="grow py-6" transition:animate={fade({ duration: "0.1s" })}>
         <slot />

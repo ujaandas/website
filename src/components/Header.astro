@@ -3,11 +3,19 @@ import { ModeToggle } from "./ModeToggle";
 import Link from "./Link.astro";
 ---
 
-<header class="sticky top-0 z-50 bg-background/75 transition-colors duration-300">
+<header
+  transition:persist
+  class="sticky top-0 z-50 bg-background/75 transition-colors duration-300"
+>
   <div
     class="max-w-3xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between"
   >
-    <a href="/" aria-label="Home" class="flex items-center gap-2 group">
+    <a
+      href="/"
+      aria-label="Home"
+      data-astro-prefetch="false"
+      class="flex items-center gap-2 group"
+    >
       <img
         src="/favicon.ico"
         alt="Logo"

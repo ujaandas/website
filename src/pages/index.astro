@@ -1,9 +1,7 @@
 ---
 export const prerender = false;
 
-import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
-import meImage from "@/assets/me.webp";
 import Link from "@/components/Link.astro";
 import { getCollection } from "astro:content";
 import Section from "@/components/Section.astro";
@@ -42,7 +40,12 @@ const randomQuote =
   <div class="flex flex-col gap-16">
     <section class="flex flex-col gap-4">
       <div class="flex flex-col sm:flex-row sm:items-baseline gap-6">
-        <Image src={meImage} alt="Me!" loading="eager" class="w-32 h-32" />
+        <img
+          src="/me.webp"
+          alt="Me!"
+          loading="eager"
+          class="w-32 h-32 object-cover"
+        />
         <h1>
           <Link
             href="/me"
