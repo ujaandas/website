@@ -2,34 +2,35 @@
 title: My C++ frontend idea
 date: 2026-08-20
 ---
-Owning my tools, for me, starts with the language. I've been playing with the idea of a language frontend for C++ for a
-while now.
+I quite enjoy writing and owning my own tools. That might start with dotfiles, then your vimrc, then tmuxconf, then your OS, etc..., but I feel like at some point, you might as well just write your own language.
 
-> Ironically, that's how C++ was born!
+If you've used or kept up with C++'s stdlib for a while, you've probably noticed a fairly significant shift in what "idiomatic" C++ looks like. Of course, in uni, we started with C++97, so anything is a far-cry from what was essentially C-with-classes, but in any case, the language has changed a lot.
 
-I envision a front-end for C++ which enforces the newer "style" of programming in the language we've seen become more
-and more popular since C++11.
+Now, this, of course, has been a point of contention for many. In hopes of retaining backwards compatibility, it's also become a [fairly bloated language](https://news.ycombinator.com/item?id=27937238), and maintaining best practices becomes harder and harder.
 
-- Raw pointers are illegal, or are implicitly shared.
+To that end, I envision a front-end for C++ which enforces the newer "style" of programming in the language we've seen become more and more popular since C++11.
 
-- The array operators use `std::array` under the hood.
+> See [xkcd 927](https://xkcd.com/927/).
 
-- No header files.
+- Better ownership and borrowing mechanics, largely inspired by Rust
+- Native algebraic types, with sum types and exhaustive pattern matching
+- No header files, macros, or forward decls - deprecate headers entirely (ahem, ahem, [C++20 modules?](https://en.cppreference.com/cpp/language/modules))
+- Improved tooling, package management and build tooling
+- Simplified generics without template metaprogramming
+- Safe-by-default collections
 
 And much more...
 
 ### Standing on some pretty relevant shoulders
 
-This isn't exactly a new idea, which is comforting in a "I'm not crazy" kind of way.
+Now obviously, this is far from a novel idea.
 
-Bjarne's original `cfront` did more or less this in reverse - it translated "C with Classes" into plain C, so you could
-bootstrap an entirely new language on top of existing C compilers and linkers. Herb Sutter's
-[cppfront](https://github.com/hsutter/cppfront) is the modern spiritual successor: a "syntax 2" for C++ that transpiles
+Bjarne's original [cfront](https://en.wikipedia.org/wiki/Cfront) did more or less this in reverse - it translated "C with Classes" into plain C, so you could bootstrap an entirely new language on top of existing C compilers and linkers.
+
+Herb Sutter's [cppfront](https://github.com/hsutter/cppfront) is the modern spiritual successor: a "syntax 2" for C++ that transpiles
 down into today's syntax, opting you into memory-safety defaults, bounds-checking, and sane initialization rules without
 needing a whole new compiler backend.
 
-I'd be lying if I said I wasn't basically nodding along to cppfront's entire thesis. Where I differ is more about which
-defaults I want flipped, and how opinionated the frontend should be about ownership.
+And of course, Google announced [Carbon](https://github.com/carbon-language/carbon-lang) a while back too.
 
-I think the bulk of the work remains to be sketched out, and really as it stands, it's just an idea I'm playing around
-with, but one I've been passionate about pursuing for a while now, so we'll see where it goes.
+End of day, though, this is just a fun little experiment for myself, and also a tool that I intend to tailor to my exact needs and likes. So who knows where it'll go?
