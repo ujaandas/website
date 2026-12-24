@@ -6,9 +6,9 @@ Nix has a reputation for being impossibly complicated, but the core idea is surp
 
 You give Nix:
 
-- some source code
-- a list of dependencies
-- instructions for how to build something
+- Some source code
+- A list of dependencies
+- Instructions for how to build something
 
 ...and Nix turns that into a package.
 
@@ -20,10 +20,10 @@ In Nix, packages are defined using the Nix language. These package definitions a
 
 A derivation describes:
 
-- where the source code comes from
-- what dependencies are needed
-- what commands should run to build it
-- what the final output should look like
+- Where the source code comes from
+- What dependencies are needed
+- What commands should run to build it
+- What the final output should look like
 
 It's basically a recipe, and once you've written one, Nix has everything it needs to build your package.
 
@@ -33,13 +33,13 @@ Before building anything, Nix computes a hash from all the derivation's inputs.
 
 That includes things like:
 
-- source code
-- dependency versions
-- compiler versions
-- build scripts
-- environment configuration
-- patches
-- build flags
+- Source code
+- Dependency versions
+- Compiler versions
+- Build scripts
+- Environment configuration
+- Patches
+- Build flags
 
 Basically, if it could affect the output, it goes into the hash, and that hash becomes the identity of the build.
 
@@ -49,10 +49,10 @@ Once the derivation has been hashed, Nix creates an isolated build environment -
 
 Normally, builds end up depending on all kinds of accidental garbage from the host system:
 
-- globally installed libraries
-- random tools in `$PATH`
-- environment variables
-- leftover packages from years ago
+- Blobally installed libraries
+- Random tools in `$PATH`
+- Environment variables
+- Leftover packages from years ago
 
 Nix tries very hard to prevent this (you can circumvent it, obviously). Builds only see the dependencies explicitly declared in the derivation, and if you forgot to declare something, the build just fails.
 
@@ -64,9 +64,9 @@ Nix doesn't "upgrade" packages the traditional way. Every build just exists inde
 
 That means you can have:
 
-- multiple versions of the same library
-- multiple compiler versions
-- multiple entire development environments
+- Multiple versions of the same library
+- Multiple compiler versions
+- Multiple entire development environments
 
 all installed simultaneously without them stepping on each other.
 
