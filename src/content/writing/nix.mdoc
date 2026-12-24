@@ -2,7 +2,7 @@
 title: Nix?
 date: 2025-03-26
 ---
-Hi there. If you're reading this, that probably means I sent you this in response to a problem you were facing, in a snarky, somewhat sarcastic way of saying "you should use Nix". If, however, you found this organically, wow, I'm honoured. In any case, you should use Nix. Maybe.
+Hi there. If you're reading this, that probably means I sent you this in response to a problem you were facing, in a snarky, somewhat sarcastic way of saying "you should use Nix". If, however, you found this organically, wow, I'm honoured. In any case, you should use Nix. Probably.
 
 ### What is Nix?
 
@@ -11,18 +11,32 @@ At a very basic level, Nix is a package manager and configuration system focused
 It sounds boring, but solves many, *many* problems:
 
 - "It works on my machine"
-- dependency hell
-- mysterious CI failures
-- reinstalling your setup on a new laptop for the n-th time
-- upgrading one package and somehow breaking six unrelated things
+- Dependency hell
+- Mysterious CI failures
+- Reinstalling your setup on a new laptop for the n-th time
+- Upgrading one package and somehow breaking six unrelated things
 
-Nix approaches all of this by making environments declarative and isolated. Instead of manually edging your system into the right state, you describe the environment you want, and Nix builds it the same way *every* time.
+Nix approaches all of this by making environments declarative and isolated. Instead of manually nudging your system into the right state little-by-little, you describe the environment you want, and Nix builds it the same way *every* time.
 
-In practice, that means:
+Broadly, that implies:
 
 - if something works for one person, it should work for everyone else too
-- your setup becomes code you can version, share, and rebuild
-- upgrades are safer, and projects stop trampling over each other's dependencies
+- Your setup becomes code you can version, share, and rebuild
+- Upgrades are safer, and projects stop trampling over each other's dependencies
+
+### Practically...
+
+In practice, Nix means that:
+
+- All developers have the exact same tooling when they enter a repo (using [direnv](https://direnv.net/) and [devshells](https://nix.dev/tutorials/first-steps/declarative-shell.html)) and can get started in a repo instantly instead of following a 20-step readme
+- All CI/CD uses the exact same `nix flake check` command
+- All pre-commit hooks, linting, LSP config, etc. come from one place
+- All build pipelines are standardized and use the same interface
+- You can run and experiment with different toolchains without polluting your global environment (e.g., one off run of `cowsay` is just `nix run nixpkgs#cowsay`)
+- Breaking upgrades are reversible with rollbacks
+- Builds don't accidentally depend on whatever happens to be installed on the host machine
+- You can test changes to your environment before switching to them
+- And much more...
 
 ### Let's all love Nix!
 
