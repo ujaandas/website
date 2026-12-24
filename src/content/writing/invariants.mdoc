@@ -93,9 +93,13 @@ The important distinction is that the compiler does the expensive structural ana
 
 ### Some numbers
 
-Across twelve benchmark suites and two model families, invariants achieved 90% field-level correctness, compared to 84% for Guidance, 80% for the grammar baseline, and 75% for Outlines.
+Across twelve benchmark suites, covering both synthetic tests and real-world JSON Schemas, and evaluated across two (small) model families, invariants achieved 90% field-level correctness. That compares to 84% for Guidance, 80% for llama.cpp's grammar baseline, 75% for Outlines, and just 1% for an unconstrained prompt (lol).
 
-More importantly, on cross-field mathematical constraints, it achieved 88.7%, against roughly 54–59% for the grammar-based approaches, while also being around 22% faster on average than the grammar baseline.
+The biggest difference appears on cross-field mathematical constraints: invariants achieved 88.7% correctness, while the grammar-based approaches managed only around 54–59%.
+
+It was also ~22% faster on average than the grammar baseline, largely because computed fields don't need to be generated token by token.
+
+Obviously there's a lot more work to be done here, particularly testing with larger models, schemas, and allowing more complex mathematical relationships in the DSL itself, but the picture's been (largely) painted in my opinion.
 
 ### Big picture
 
